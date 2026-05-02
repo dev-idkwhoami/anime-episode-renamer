@@ -1,0 +1,52 @@
+{
+  "root": true,
+  "extends": ["eslint:recommended"],
+  "parser": "@typescript-eslint/parser",
+  "plugins": ["svelte"],
+  "processor": "svelte/svelte",
+  "env": {
+    "browser": true,
+    "node": true,
+    "es2022": true
+  },
+  "rules": {
+    "no-unused-vars": "off",
+    "no-console": "warn",
+    "no-inner-declarations": "off"
+  },
+  "overrides": [
+    {
+      "files": ["*.svelte"],
+      "parser": "svelte-eslint-parser"
+    },
+    {
+      "files": ["*.ts", "*.tsx"],
+      "parser": "@typescript-eslint/parser",
+      "rules": {
+        "no-unused-vars": "off",
+        "no-inner-declarations": "off"
+      }
+    },
+    {
+      "files": ["src/lib/**/*.ts"],
+      "rules": {
+        "no-unused-vars": "off",
+        "no-inner-declarations": "off"
+      }
+    },
+    {
+      "files": ["src/lib/**/*.svelte"],
+      "rules": {
+        "no-unused-vars": "off",
+        "no-inner-declarations": "off"
+      }
+    }
+  ],
+  "ignorePatterns": [
+    "dist/",
+    "node_modules/",
+    "wailsjs/",
+    "src/lib/components/ui/",
+    "src/lib/utils.ts"
+  ]
+}
